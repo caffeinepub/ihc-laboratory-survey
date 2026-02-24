@@ -1,0 +1,268 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "IHC Laboratory Survey Application - A comprehensive web survey for collecting Immunohistochemistry (IHC) lab data including equipment usage, antibody brands, costs, margins, and referral practices. Survey responses are collected and emailed to manavmkx@gmail.com.",
+  "architectural_notes": [
+    "Survey includes complex conditional logic - questions 5, 8, and 14 have multiple sub-questions that display based on parent question selections",
+    "Multiple validation requirements: percentage totals must equal 100%, selection limits on certain multiple choice questions, and conditional field visibility",
+    "Email integration required to send survey data to manavmkx@gmail.com upon completion",
+    "Backend storage will persist all survey responses in canister memory for permanent retrieval",
+    "Admin interface required for viewing/downloading responses since email delivery is not available on current plan"
+  ],
+  "known_issues": [],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-multi-page-survey-form-with-23-questions-covering-ihc-test-methodology-lab-setup-year-primary-antibody-usage-cancer-type-distribution-antibody-brand-distribution-instrument-details-pricing-margins-and-financial-incentives",
+      "title": "Create a multi-page survey form with 23 questions covering IHC test methodology, lab setup year, primary antibody usage, cancer type distribution, antibody brand distribution, instrument details, pricing, margins, and financial incentives",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-validation-for-percentage-distribution-questions-questions-4-5-6-16-that-ensures-all-numerical-inputs-sum-to-exactly-100-before-allowing-progression",
+      "title": "Implement validation for percentage distribution questions (Questions 4, 5, 6, 16) that ensures all numerical inputs sum to exactly 100% before allowing progression",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-special-validation-for-question-1-that-tracks-if-more-than-15-of-total-survey-respondents-selected-only-manually-and-displays-a-warning-message",
+      "title": "Implement special validation for Question 1 that tracks if more than 15% of total survey respondents selected only 'Manually' and displays a warning message",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-all-question-text-exactly-as-specified-in-the-questionnaire-including-full-option-labels-explanatory-text-in-parentheses-examples-calculation-formulas-for-margin-questions-and-section-headers-primary-antibody-product-usage-instrument-product-usage-margins-referrals",
+      "title": "Display all question text exactly as specified in the questionnaire including full option labels, explanatory text in parentheses, examples, calculation formulas for margin questions, and section headers (Primary Antibody Product Usage, Instrument Product Usage, Margins & Referrals)",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-survey-completion-confirmation-screen-that-displays-after-successful-submission-and-informs-the-user-that-their-responses-have-been-recorded-and-emailed",
+      "title": "Create a survey completion confirmation screen that displays after successful submission and informs the user that their responses have been recorded and emailed",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-the-survey-interface-with-a-clean-professional-appearance-suitable-for-a-laboratory-research-survey-using-a-medical-scientific-aesthetic-with-high-readability-and-clear-section-separation",
+      "title": "Design the survey interface with a clean, professional appearance suitable for a laboratory research survey using a medical/scientific aesthetic with high readability and clear section separation",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-manualonlywarning-component-from-the-survey-form-so-that-the-warning-message-note-more-than-15-of-respondents-have-selected-only-the-manual-method-is-no-longer-displayed",
+      "title": "Remove the ManualOnlyWarning component from the survey form so that the warning message 'Note: More than 15% of respondents have selected only the Manual method' is no longer displayed",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-usesurveywarnings-hook-from-the-frontend-codebase-as-it-is-no-longer-needed-without-the-warning-feature",
+      "title": "Remove the useSurveyWarnings hook from the frontend codebase as it is no longer needed without the warning feature",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-email-address-manavmkx-gmail-com-from-the-surveyconfirmation-component-so-it-is-no-longer-displayed-to-users-after-survey-submission",
+      "title": "Remove the email address 'manavmkx@gmail.com' from the SurveyConfirmation component so it is no longer displayed to users after survey submission",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-three-new-mandatory-fields-at-the-beginning-of-the-survey-before-question-1-name-text-input-designation-text-input-and-contact-number-text-input-with-validation-for-phone-number-format",
+      "title": "Add three new mandatory fields at the beginning of the survey before Question 1: Name (text input), Designation (text input), and Contact Number (text input with validation for phone number format)",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-interface-accessible-at-a-dedicated-route-e-g-admin-that-displays-all-stored-survey-responses-in-a-table-format-with-columns-for-response-id-name-designation-contact-number-and-submission-timestamp",
+      "title": "Create an admin interface accessible at a dedicated route (e.g., /admin) that displays all stored survey responses in a table format with columns for response ID, name, designation, contact number, and submission timestamp",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-functionality-to-the-admin-interface-to-view-full-details-of-individual-survey-responses-showing-all-23-questions-with-their-answers-in-a-readable-format-when-clicking-on-a-response-row",
+      "title": "Add functionality to the admin interface to view full details of individual survey responses, showing all 23 questions with their answers in a readable format when clicking on a response row",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-download-button-to-the-admin-interface-that-exports-all-survey-responses-as-a-csv-file-with-columns-for-all-respondent-details-and-question-answers",
+      "title": "Add a download button to the admin interface that exports all survey responses as a CSV file with columns for all respondent details and question answers",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-surveyconfirmation-component-to-inform-users-that-their-responses-have-been-recorded-in-the-system-instead-of-referencing-email-delivery",
+      "title": "Update the SurveyConfirmation component to inform users that their responses have been recorded in the system instead of referencing email delivery",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-document-in-the-admin-interface-how-to-access-it-by-displaying-the-admin-url-pattern-and-explain-that-responses-can-be-viewed-and-downloaded-from-this-interface",
+      "title": "Document in the admin interface how to access it by displaying the admin URL pattern and explain that responses can be viewed and downloaded from this interface",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Multi-page survey form with 23 questions covering IHC test methodology, lab setup, antibody usage, equipment, pricing, and financial metrics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Form validation ensuring numerical inputs sum to 100% where required, conditional question display based on previous answers, and selection limits (e.g., max 3 for premium/value brands)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Email functionality to send completed survey data to manavmkx@gmail.com with all responses formatted",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Data recording/storage capability to capture all survey responses before sending",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement question type variations including single choice radio buttons, multiple choice checkboxes, numerical text inputs, year input for lab setup, and open text fields with 'Other (Specify)' options",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement conditional question display logic where follow-up questions only appear based on previous answers: Questions after Q5 based on selected brands, Questions after Q8 based on selected instrument brands, Questions in Q14 based on 'Reagent Rental Model' or 'Upfront Capex Model' selection, Questions Q14.6 and Q14.7 based on antibody selection in Q14.5",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement selection limits for Questions 10 and 11 (premium and value brands) that restrict users to selecting a maximum of 3 options",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Store all survey responses in backend with structured data model capturing: respondent ID, timestamp, all 23 question responses including conditional answers, percentage distributions, and open text fields",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement email functionality that sends completed survey data to manavmkx@gmail.com with all responses formatted in a readable structure including question text, user answers, and submission timestamp",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Remove the getMixingWarning backend query function and related Q1 response tracking logic since the manual-only warning feature is no longer needed",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Hide the destination email address (manavmkx@gmail.com) from being displayed in the survey interface",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Add name, designation, and contact number fields at the beginning of the survey to collect respondent information",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Fix email delivery issue - survey responses are not being received at manavmkx@gmail.com",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Investigate and fix the email delivery system to ensure survey responses are successfully sent to manavmkx@gmail.com when submissions occur",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Store all survey responses permanently in backend canister storage with timestamp and full response data",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Create admin interface to view and download all stored survey responses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Modify the backend to persistently store all survey responses in stable memory with complete survey data including respondent details (name, designation, contact number), all 23 question answers, timestamp, and unique response ID",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Add a backend query endpoint that returns all stored survey responses with complete data for consumption by the admin interface",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "IHC Laboratory Survey",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

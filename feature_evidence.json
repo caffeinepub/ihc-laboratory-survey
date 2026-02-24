@@ -1,0 +1,101 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-an-admin-interface-accessible-at-a-dedicated-route-e-g-admin-that-displays-all-stored-survey-responses-in-a-table-format-with-columns-for-response-id-name-designation-contact-number-and-submission-timestamp",
+      "featureTitle": "Create an admin interface accessible at a dedicated route (e.g., /admin) that displays all stored survey responses in a table format with columns for response ID, name, designation, contact number, and submission timestamp",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/ResponsesTable.tsx",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-functionality-to-the-admin-interface-to-view-full-details-of-individual-survey-responses-showing-all-23-questions-with-their-answers-in-a-readable-format-when-clicking-on-a-response-row",
+      "featureTitle": "Add functionality to the admin interface to view full details of individual survey responses, showing all 23 questions with their answers in a readable format when clicking on a response row",
+      "files": [
+        "frontend/src/components/admin/ResponseDetailView.tsx",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-download-button-to-the-admin-interface-that-exports-all-survey-responses-as-a-csv-file-with-columns-for-all-respondent-details-and-question-answers",
+      "featureTitle": "Add a download button to the admin interface that exports all survey responses as a CSV file with columns for all respondent details and question answers",
+      "files": [
+        "frontend/src/components/admin/DownloadButton.tsx",
+        "frontend/src/pages/AdminPage.tsx",
+        "frontend/src/utils/csvExport.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-surveyconfirmation-component-to-inform-users-that-their-responses-have-been-recorded-in-the-system-instead-of-referencing-email-delivery",
+      "featureTitle": "Update the SurveyConfirmation component to inform users that their responses have been recorded in the system instead of referencing email delivery",
+      "files": [
+        "frontend/src/components/SurveyConfirmation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-document-in-the-admin-interface-how-to-access-it-by-displaying-the-admin-url-pattern-and-explain-that-responses-can-be-viewed-and-downloaded-from-this-interface",
+      "featureTitle": "Document in the admin interface how to access it by displaying the admin URL pattern and explain that responses can be viewed and downloaded from this interface",
+      "files": [
+        "frontend/src/components/admin/AdminHeader.tsx",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

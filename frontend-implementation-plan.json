@@ -1,0 +1,125 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add backend storage for survey responses with admin interface",
+  "requirements": [
+    {
+      "id": "REQ-19",
+      "summary": "Create an admin interface accessible at /admin that displays all stored survey responses in a table format",
+      "acceptanceCriteria": [
+        "Admin route exists and displays a table of all responses",
+        "Table shows key information: ID, name, designation, contact, timestamp",
+        "Table is sortable by timestamp (newest first by default)",
+        "Interface follows the existing medical/scientific design aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "create",
+          "description": "Create admin page component that fetches all survey responses using the getAllResponses backend capability and displays them in a sortable table with columns for response ID, name, designation, contact number, and submission timestamp. The table should sort by timestamp (newest first) by default and follow the existing clinical blue design aesthetic from the survey."
+        },
+        {
+          "path": "frontend/src/components/admin/ResponsesTable.tsx",
+          "operation": "create",
+          "description": "Create a reusable table component that renders survey responses with sortable columns (ID, name, designation, contact, timestamp). Include row click handlers to enable viewing full response details. Style using the existing medical/scientific theme with consistent spacing and typography."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllResponses.ts",
+          "operation": "create",
+          "description": "Create a custom React hook that uses React Query to fetch all responses from the backend via the getAllResponses method. Handle loading and error states, and integrate with the useActor hook to access the backend actor instance."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routing configuration to support the /admin route. Import and register the AdminPage component so it can be accessed via browser navigation. Maintain the existing survey form routing at the root path."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Add functionality to view full details of individual survey responses showing all 23 questions with their answers",
+      "acceptanceCriteria": [
+        "Clicking a response row opens a detailed view showing all questions and answers",
+        "Question text is displayed alongside the answer",
+        "Percentage distributions and complex answers are formatted clearly",
+        "User can navigate back to the response list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/ResponseDetailView.tsx",
+          "operation": "create",
+          "description": "Create a detailed response view component that displays all 23 survey questions with their corresponding answers in a readable format. Format complex answers like percentage distributions, multi-select checkboxes, and conditional follow-ups clearly. Include respondent details at the top and a back button to return to the response list. Use the existing QuestionSection styling for consistency."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Add state management to track the selected response for detailed viewing. When a response row is clicked in the ResponsesTable, update state to show the ResponseDetailView component. Provide a way to clear the selection and return to the table view."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Add a download button to the admin interface that exports all survey responses as a CSV file",
+      "acceptanceCriteria": [
+        "Download button triggers CSV file generation",
+        "CSV includes headers for all fields",
+        "CSV includes all response data in a spreadsheet-compatible format",
+        "File downloads with a descriptive name including timestamp"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/csvExport.ts",
+          "operation": "create",
+          "description": "Create utility functions to convert survey response data into CSV format. Include headers for all fields (ID, name, designation, contact, timestamp, and all 23 question answers). Handle complex data types like percentage distributions and multi-select answers by flattening them into separate columns or serializing as readable strings. Generate a blob and trigger browser download with a filename including the current timestamp (e.g., survey-responses-2024-01-15.csv)."
+        },
+        {
+          "path": "frontend/src/components/admin/DownloadButton.tsx",
+          "operation": "create",
+          "description": "Create a download button component that uses the csvExport utility to generate and download a CSV file of all survey responses. Style the button consistently with the medical/scientific theme and show appropriate loading states during CSV generation."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Add the DownloadButton component to the admin page header area, positioned prominently for easy access. Ensure the button has access to the complete response data fetched by useGetAllResponses."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Update the SurveyConfirmation component to inform users that their responses have been recorded instead of referencing email delivery",
+      "acceptanceCriteria": [
+        "Confirmation message states responses are recorded and stored",
+        "No mention of email delivery",
+        "Message maintains professional tone consistent with survey design"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SurveyConfirmation.tsx",
+          "operation": "modify",
+          "description": "Update the confirmation message to state that the survey responses have been successfully recorded and stored in the system. Remove any references to email delivery. Maintain the professional, clinical tone consistent with the rest of the survey design."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Document in the admin interface how to access it and explain available features",
+      "acceptanceCriteria": [
+        "Clear instructions visible on how to access the admin interface",
+        "URL pattern is documented (e.g., add /admin to your survey URL)",
+        "Brief explanation of what can be done in the admin interface"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminHeader.tsx",
+          "operation": "create",
+          "description": "Create an admin header component that displays clear instructions for accessing the admin interface. Include the URL pattern (add /admin to the survey URL) and a brief explanation of available features: viewing all responses in a table, viewing detailed individual responses, and downloading data as CSV. Style with an informational card or alert that follows the medical/scientific design aesthetic."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Add the AdminHeader component at the top of the admin page to provide access instructions and feature explanations to users."
+        }
+      ]
+    }
+  ]
+}

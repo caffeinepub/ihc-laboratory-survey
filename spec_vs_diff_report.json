@@ -1,0 +1,48 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T09:28:17.671Z",
+  "summary": "The diff implements backend storage for survey responses in stable memory and creates an admin interface with viewing and CSV export capabilities. However, the implementation is incomplete: the backend stores only 3 out of 23 questions, the CSV export includes only 3 question columns instead of all 23, and stable memory persistence is not properly implemented.",
+  "missing_requirements": [
+    {
+      "id": "REQ-18",
+      "requirement": "Backend must store all 23 question answers in stable memory that persists across canister upgrades",
+      "reason": "The backend stores only q1 (3 boolean fields) out of 23 questions. The SurveyResponse type definition shows only 'q1: Q1Response' with no fields for the remaining 22 questions. Additionally, stable memory is not used - responses are stored in a regular List variable that will not survive canister upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "requirement": "CSV export must include columns for all respondent details and all question answers",
+      "reason": "The CSV export only includes 8 columns total: Response ID, Submission Date, Name, Designation, Contact Number, and only 3 fields from Q1 (Manually, Spreadsheet, Data Entry Service). The remaining 22 questions are not included in the CSV headers or data rows.",
+      "evidence": [
+        "frontend/src/utils/csvExport.ts"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "requirement": "Detailed view must show all 23 questions with their answers",
+      "reason": "ResponseDetailView.tsx is truncated in the diff, but the visible portion shows only Question 1 being rendered. The component does not appear to include rendering logic for the remaining 22 questions.",
+      "evidence": [
+        "frontend/src/components/admin/ResponseDetailView.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.95,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/SurveyConfirmation.tsx",
+    "frontend/src/components/admin/AdminHeader.tsx",
+    "frontend/src/components/admin/DownloadButton.tsx",
+    "frontend/src/components/admin/ResponseDetailView.tsx",
+    "frontend/src/components/admin/ResponsesTable.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/utils/csvExport.ts",
+    "project_state.json"
+  ]
+}

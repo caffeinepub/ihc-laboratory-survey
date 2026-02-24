@@ -1,0 +1,117 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T09:28:17.674Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 7,
+    "implemented": 5,
+    "items": [
+      {
+        "id": "REQ-18",
+        "summary": "Modify the backend to persistently store all survey responses in stable memory with complete survey data including respondent details (name, designation, contact number), all 23 question answers, timestamp, and unique response ID",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Create an admin interface accessible at a dedicated route (e.g., /admin) that displays all stored survey responses in a table format with columns for response ID, name, designation, contact number, and submission timestamp",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminPage.tsx",
+          "frontend/src/components/admin/ResponsesTable.tsx",
+          "frontend/src/hooks/useGetAllResponses.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminPage.tsx",
+          "frontend/src/components/admin/ResponsesTable.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Add functionality to the admin interface to view full details of individual survey responses, showing all 23 questions with their answers in a readable format when clicking on a response row",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/ResponseDetailView.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/ResponseDetailView.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Add a download button to the admin interface that exports all survey responses as a CSV file with columns for all respondent details and question answers",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/csvExport.ts",
+          "frontend/src/components/admin/DownloadButton.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/csvExport.ts",
+          "frontend/src/components/admin/DownloadButton.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Update the SurveyConfirmation component to inform users that their responses have been recorded in the system instead of referencing email delivery",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SurveyConfirmation.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SurveyConfirmation.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Add a backend query endpoint that returns all stored survey responses with complete data for consumption by the admin interface",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-24",
+        "summary": "Document in the admin interface how to access it by displaying the admin URL pattern and explain that responses can be viewed and downloaded from this interface",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/AdminHeader.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/AdminHeader.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/SurveyConfirmation.tsx",
+    "frontend/src/components/admin/AdminHeader.tsx",
+    "frontend/src/components/admin/DownloadButton.tsx",
+    "frontend/src/components/admin/ResponseDetailView.tsx",
+    "frontend/src/components/admin/ResponsesTable.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/utils/csvExport.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

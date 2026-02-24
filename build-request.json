@@ -1,0 +1,154 @@
+{
+  "kind": "build_request",
+  "title": "Add backend storage for survey responses with admin interface",
+  "projectName": "IHC Laboratory Survey",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-18",
+      "text": "Modify the backend to persistently store all survey responses in stable memory with complete survey data including respondent details (name, designation, contact number), all 23 question answers, timestamp, and unique response ID",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "All responses saved permanently in your canister"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Survey responses are stored in stable memory that persists across canister upgrades",
+        "Each response includes complete data: respondent info, all question answers, timestamp, and unique ID",
+        "The submitResponse endpoint successfully saves responses without requiring email functionality"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Create an admin interface accessible at a dedicated route (e.g., /admin) that displays all stored survey responses in a table format with columns for response ID, name, designation, contact number, and submission timestamp",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "Add an admin interface where you can view/download responses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin route exists and displays a table of all responses",
+        "Table shows key information: ID, name, designation, contact, timestamp",
+        "Table is sortable by timestamp (newest first by default)",
+        "Interface follows the existing medical/scientific design aesthetic"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Add functionality to the admin interface to view full details of individual survey responses, showing all 23 questions with their answers in a readable format when clicking on a response row",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "Add an admin interface where you can view/download responses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a response row opens a detailed view showing all questions and answers",
+        "Question text is displayed alongside the answer",
+        "Percentage distributions and complex answers are formatted clearly",
+        "User can navigate back to the response list"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Add a download button to the admin interface that exports all survey responses as a CSV file with columns for all respondent details and question answers",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "Add an admin interface where you can view/download responses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Download button triggers CSV file generation",
+        "CSV includes headers for all fields",
+        "CSV includes all response data in a spreadsheet-compatible format",
+        "File downloads with a descriptive name including timestamp"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Update the SurveyConfirmation component to inform users that their responses have been recorded in the system instead of referencing email delivery",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "You check responses when needed instead of receiving emails"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Confirmation message states responses are recorded and stored",
+        "No mention of email delivery",
+        "Message maintains professional tone consistent with survey design"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Add a backend query endpoint that returns all stored survey responses with complete data for consumption by the admin interface",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "Add an admin interface where you can view/download responses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Query endpoint returns array of all responses",
+        "Responses include all fields needed for display and export",
+        "Endpoint is accessible without authentication for initial implementation"
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Document in the admin interface how to access it by displaying the admin URL pattern and explain that responses can be viewed and downloaded from this interface",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ],
+        "quotes": [
+          "and also tell me how to access this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clear instructions visible on how to access the admin interface",
+        "URL pattern is documented (e.g., add /admin to your survey URL)",
+        "Brief explanation of what can be done in the admin interface"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify the existing survey form questions or validation logic",
+    "Maintain the single-actor backend architecture",
+    "Do not edit read-only frontend paths: useInternetIdentity.ts, useInternetIdentity.tsx, useActor.ts, main.tsx, components/ui/*",
+    "Use stable memory for persistent storage to survive canister upgrades"
+  ],
+  "nonGoals": [
+    "Adding authentication or access control to the admin interface",
+    "Implementing real-time updates or WebSocket connections",
+    "Adding email delivery functionality",
+    "Modifying the survey questions or structure",
+    "Adding data analytics or reporting beyond basic viewing and CSV export"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
